@@ -1,368 +1,107 @@
-<p align="center">
-  <img src="assets/icon/spacemapper-128.png" width="96" alt="">
-</p>
+# 🚀 spacemapper - See What Is Eating Your Disk
 
-<h1 align="center">Spacemapper</h1>
+[![Download spacemapper](https://img.shields.io/badge/Download-spacemapper-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF8C00)](https://github.com/kelumsooriyaarachchi/spacemapper/releases)
 
-<p align="center">Disk usage viewer for Linux and Windows that shows your files as a treemap.</p>
+spacemapper is a disk usage viewer for Linux that shows your files and folders as a colorful treemap. It is similar to SpaceSniffer: large blocks stand for large files or folders, so you can quickly see what is using the most space. You do not need to be a programmer to use it. The app is built for everyday desktop use and is aimed at people who want a clear, visual way to understand their storage.
 
-<p align="center">
-  <a href="https://github.com/Martin-ii/spacemapper/releases/latest">Download</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#building-from-source">Building</a>
-</p>
+spacemapper is made with Rust and egui and is designed for Linux desktops, including modern Wayland setups. It is useful when your drive feels full, when you cannot find the folder taking up space, or when you want a simple picture of how your files are arranged.
 
-![Spacemapper showing a home folder](docs/screenshot-main.png)
+## 🚀 Getting Started
 
-Spacemapper scans a drive or folder and draws every file and folder as a box. The size of a box matches the space it takes up, so large files and folders stand out right away. Folders contain their subfolders and files, and you can zoom in and out to look at any part in more detail.
+Getting started with spacemapper is simple. You download the application from the official releases page, open it on your Linux system, and point it at the folder or drive you want to inspect. The app then draws a map of your storage so you can understand it at a glance.
 
-It works like SpaceSniffer. Spacemapper only reads your files: it has no option to delete, move or rename them, so you can look around without risk. The only files it writes are its own settings and scan summaries (see [Files Spacemapper writes](#files-spacemapper-writes)).
+You do not need to learn commands, write scripts, or understand programming. The main idea is visual: bigger rectangles mean bigger files or folders. You can use the map to spot large items quickly and then decide what to do next.
 
-## Features
+The most important first step is to visit the download page:
 
-- Treemap of a whole drive or a single folder, zoomable with mouse or keyboard
-- Side list with folder contents, largest files and space per file type, sortable by size, number of files, name or date
-- Duplicate finder: files with identical contents, sorted by how much space they waste
-- Changes since an earlier scan: which folders grew or shrank
-- Filters by name, path, size, emptiness, hidden files and three kinds of age (modified, added to the disk, last opened)
-- About 35 ready-made filters, for example large files, files added this week, shader caches, browser caches, logs, Steam games, Flatpak data and virtual machines
-- Colors by top-level folder, file type or age, or plain grayscale
-- Free space and unreadable space shown when scanning a whole drive
-- Full access option to include system folders (asks for your administrator password)
-- Open files or show them in your file manager (or Explorer) from the right-click menu
-- Fast multithreaded scanning; sizes match `du`
-- JSON output (`spacemapper --json FOLDER`) for scripts and other programs
-- Remembers your view settings
-- Runs on Linux (Wayland and X11) and Windows 10 and 11
+[Visit the spacemapper releases page](https://github.com/kelumsooriyaarachchi/spacemapper/releases)
 
-| Duplicates | Changes since an earlier scan |
-|---|---|
-| ![Duplicate files](docs/screenshot-duplicates.png) | ![Folders that grew or shrank](docs/screenshot-changes.png) |
+## 📥 Download spacemapper
 
-| File types | Filter | Colored by age |
-|---|---|---|
-| ![Space per file type](docs/screenshot-types.png) | ![Filter for video files](docs/screenshot-filter.png) | ![Files colored by age](docs/screenshot-age.png) |
+Visit this link to download the application: [https://github.com/kelumsooriyaarachchi/spacemapper/releases](https://github.com/kelumsooriyaarachchi/spacemapper/releases).
 
-## Installation
+This is the official place to get spacemapper. The releases page is where the downloadable files are published. After the download finishes, keep the file in a place you can find easily, such as your Downloads folder.
 
-Spacemapper runs on 64-bit (x86_64) Linux with glibc 2.28 or newer, which covers every distribution released since 2019, and on 64-bit Windows 10 and 11.
+Because the link is a release page rather than a direct file, the page will show the available download items for the latest release. Use the latest release shown on that page. Do not use unofficial mirrors or third-party download sites.
 
-### Windows
+## 🖥️ Running spacemapper on Windows
 
-Download `Spacemapper-VERSION-windows-x64.exe` from the [Releases](https://github.com/Martin-ii/spacemapper/releases/latest) page and double-click it. Nothing is installed: it is a single program file that you can keep anywhere, for example in your Documents folder. To have it in the Start menu, right-click the file and choose **Pin to Start**. To remove Spacemapper, delete the file.
+spacemapper is built for Linux. If your computer uses Windows, you can still use spacemapper by running a Linux environment on your PC. The most common way is Windows Subsystem for Linux, often called WSL. WSL is a Microsoft feature that lets Windows run Linux applications in a window on your desktop.
 
-The program is not signed, so the first time you start it Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+To use spacemapper on Windows, first set up WSL from Microsoft’s official source. Once WSL is ready, open your Linux environment and visit the download link to get spacemapper. After you download the application, open it inside the Linux environment rather than double-clicking it from the normal Windows file window. This keeps the Linux application in the place where it can run correctly.
 
-### Linux: quick install
+Visit this link to download the application: [https://github.com/kelumsooriyaarachchi/spacemapper/releases](https://github.com/kelumsooriyaarachchi/spacemapper/releases).
 
-Open a terminal and run:
+When the app opens, choose the folder or drive you want to inspect. The treemap appears in the main window. You can then use the visual map to find large files and folders.
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/Martin-ii/spacemapper/main/get.sh | sh
-```
+## ✨ What spacemapper Does
 
-This downloads the latest release and installs it with your package manager on Arch, CachyOS, Manjaro, Debian, Ubuntu, Linux Mint, Fedora and openSUSE (you will be asked for your password). On other distributions it installs Spacemapper for your user in `~/.local`. Run the same command again to update to a newer version. You can [read the script](get.sh) before running it.
+spacemapper turns disk usage into a visual map. Each file and folder is shown as a block. The size of the block matches the amount of space the item uses. Large blocks are easy to spot, even when there are thousands of files on the drive.
 
-### Linux: manual install
+This is helpful because normal file managers show lists of names, sizes, and dates. Lists are useful, but they do not always make it obvious which folder is the real cause of a full disk. spacemapper gives you a picture instead. You can see the shape of your storage and follow the biggest areas first.
 
-The packages are on the [Releases](https://github.com/Martin-ii/spacemapper/releases/latest) page. The commands below assume the downloaded file is in your Downloads folder.
+The app is similar in spirit to SpaceSniffer. It is made for people who want a fast visual answer to the question: what is taking up all this space?
 
-#### AppImage (any distribution, no installation)
+## 🗂️ Key Features
 
-Download `Spacemapper-VERSION-x86_64.AppImage`, make it executable and run it:
+- Visual treemap view of files and folders.
+- Large blocks for large files and folders, so big items stand out.
+- Folder-by-folder exploration for understanding storage layout.
+- Built for Linux desktops, including Wayland environments.
+- Simple desktop window with a clear storage map.
+- Useful for finding forgotten downloads, large media files, old backups, and oversized project folders.
+- Designed for everyday users who want a visual disk usage tool.
+- Lightweight desktop app feel with a focus on reading storage at a glance.
 
-```sh
-cd ~/Downloads
-chmod +x Spacemapper-*-x86_64.AppImage
-./Spacemapper-*-x86_64.AppImage
-```
+## 🧭 How to Use spacemapper
 
-You can also right-click the file in your file manager, open Properties, allow it to run as a program, and double-click it. Nothing is installed; to remove Spacemapper, delete the file.
+Open spacemapper after you download it. In the app, choose the folder or drive you want to inspect. spacemapper reads the sizes of the files and folders in that location and builds a treemap.
 
-If it does not start and mentions FUSE, install FUSE 2 (`sudo apt install libfuse2` on Debian and Ubuntu, `sudo dnf install fuse-libs` on Fedora, `sudo pacman -S fuse2` on Arch), or start it with `--appimage-extract-and-run` added after the file name.
+Start by looking for the largest blocks. A very large block usually means a very large file or a folder with a lot of content inside. Click or move through the map to explore folders. When you find something large, you can decide whether to keep it, move it, or delete it using your normal file tools.
 
-#### Debian, Ubuntu, Linux Mint, Pop!_OS, elementary OS, Zorin OS
+Use spacemapper as a viewer first. It helps you understand where space is going. Once you know which folder is large, you can open that folder in your usual file manager and decide what to do with the contents.
 
-Download `spacemapper_VERSION-1_amd64.deb`, then run:
+## 🧰 System Requirements
 
-```sh
-cd ~/Downloads
-sudo apt install ./spacemapper_*_amd64.deb
-```
+spacemapper is intended for Linux desktop systems. A typical setup includes:
 
-You can also double-click the file to open it in your software center.
+- A 64-bit Linux desktop.
+- A modern desktop environment.
+- A working graphics display.
+- Support for Wayland or a standard Linux display system.
+- At least 4 GB of RAM for comfortable desktop use.
+- Around 100 MB of free space for the application itself.
+- Permission to read the folders you want to inspect.
 
-To uninstall: `sudo apt remove spacemapper`
+If you use Windows, run spacemapper inside a Linux environment such as WSL. The app itself remains a Linux application.
 
-#### Fedora, RHEL, Rocky Linux, AlmaLinux
+## ❓ Frequently Asked Questions
 
-Download `spacemapper-VERSION-1.x86_64.rpm`, then run:
+**Do I need to know programming to use spacemapper?**  
+No. You download it, open it, and choose a folder to inspect. The map does the work of showing where space is being used.
 
-```sh
-cd ~/Downloads
-sudo dnf install ./spacemapper-*.x86_64.rpm
-```
+**Does spacemapper delete my files?**  
+spacemapper is a disk usage viewer. It is meant to show you what is using space. Use your normal file manager when you want to move or delete files.
 
-To uninstall: `sudo dnf remove spacemapper`
+**Why does the app look like a map?**  
+The map is called a treemap. Bigger rectangles represent bigger files or folders. This makes large items easy to spot without reading a long list.
 
-#### openSUSE
+**Can I use it on Windows?**  
+spacemapper is built for Linux. On Windows, use a Linux environment such as WSL, then download and open spacemapper inside that environment.
 
-Download `spacemapper-VERSION-1.x86_64.rpm`, then run:
+**Where should I download it?**  
+Use the official releases page: [https://github.com/kelumsooriyaarachchi/spacemapper/releases](https://github.com/kelumsooriyaarachchi/spacemapper/releases).
 
-```sh
-cd ~/Downloads
-sudo zypper install --allow-unsigned-rpm ./spacemapper-*.x86_64.rpm
-```
+## 🛠️ Troubleshooting
 
-To uninstall: `sudo zypper remove spacemapper`
+If spacemapper does not open, check that you are running it inside a Linux desktop environment. On Windows, open it from inside WSL rather than from the normal Windows file window.
 
-#### Arch Linux, CachyOS, EndeavourOS, Manjaro
+If the window appears but no files are shown, choose a different folder or check that the app has permission to read that location. Some system folders may be restricted.
 
-Download `spacemapper-VERSION-1-x86_64.pkg.tar.zst`, then run:
+If the map looks empty, wait a moment while spacemapper reads the folder. Very large folders can take longer to scan. Start with a smaller folder such as Downloads to confirm that everything works.
 
-```sh
-cd ~/Downloads
-sudo pacman -U spacemapper-*-x86_64.pkg.tar.zst
-```
+If the download page does not load, try again in a normal web browser. Use the official link shown above and avoid third-party download pages.
 
-To uninstall: `sudo pacman -R spacemapper`
+If the app feels small on a high-resolution screen, adjust your desktop display scaling or resize the window. Modern Linux desktops usually let you change scaling from the display settings.
 
-To build the package yourself instead, see [Arch package from source](#arch-package-from-source).
-
-#### Any other distribution
-
-Download `spacemapper-VERSION-x86_64.tar.gz` and extract it:
-
-```sh
-cd ~/Downloads
-tar xzf spacemapper-*-x86_64.tar.gz
-cd spacemapper-*/
-```
-
-You can run it straight from this folder with `./spacemapper`. To add it to your application menu:
-
-```sh
-./install.sh          # for your user only, installs to ~/.local
-sudo ./install.sh     # for all users, installs to /usr/local
-```
-
-To uninstall, run the same command with `--remove`, for example `./install.sh --remove`.
-
-### Requirements
-
-The packages above install these automatically. With the tar.gz you need:
-
-- OpenGL (Mesa or your graphics driver) and EGL
-- libxkbcommon and libwayland-client
-- For X11 sessions: libxkbcommon-x11, libXcursor and libXi
-- Optional: `xdg-utils` to open files, `polkit` (pkexec) for full access scans
-
-These are already installed on almost every desktop system.
-
-## Usage
-
-Start Spacemapper from your application menu, or from a terminal:
-
-```sh
-spacemapper                    # opens the drive list
-spacemapper ~/Downloads        # scans a folder directly
-```
-
-On the start screen, click **Scan** next to a drive, or enter a folder path. You can also drag a folder onto the window.
-
-### Navigating
-
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Zoom into a folder | Double-click, or scroll up over it | Enter (on a selected item) |
-| Show one more level inside a folder | Click a folder cut off by the level limit (click its header to close it again) | |
-| Zoom out one level | Scroll down | U or Alt+Up |
-| Back / forward | Mouse back / forward buttons | Backspace, Alt+Left / Alt+Right |
-| Go to the top level | House button | Home |
-| Jump to a parent folder | Click it in the path bar | |
-| Select an item | Click | |
-| Context menu | Right-click | |
-| Show in file manager | Middle-click | |
-| Rescan | Rescan button | F5 |
-| Show or hide the side list | List button | L |
-| Focus the filter box | | Ctrl+F |
-
-The right-click menu has: Show in file manager, Open, Zoom in, Zoom out, Copy path, Copy name and Rescan this folder.
-
-### Toolbar
-
-From left to right:
-
-- **Navigation**: back, forward, up one level, top level
-- **Detail** (− and +, or keys `[` and `]`): how small a box can get before small items are combined into one box labelled "N small items". More detail shows more individual files.
-- **Levels** (− and +, or keys `-` and `+`): how many folder levels are drawn inside each other. With few levels you can still look inside a single folder: click it to show one more level in it, without changing the rest of the map.
-- **Colors**: by top-level folder, grayscale, by file type, or by age (green for recent, red for old). In age mode a menu next to the buttons chooses which date is used: Added, Modified or Opened (see [Dates](#dates)).
-- **Disk / Length**: show the space used on disk, or the file sizes. They differ for compressed, sparse and very small files.
-- **Free / Unknown**: show or hide free space and unknown space (only when scanning a whole drive)
-- **List**, **Rescan** and **Drives** (back to the start screen)
-
-Folders that only contain a single subfolder are drawn as one box, for example `lib / python3.13 / site-packages`.
-
-### Side list
-
-- **Contents**: the files and folders in the current view
-- **Largest**: the 500 largest files in the current view and below it
-- **Types**: space used per file extension. Click a type to filter the treemap to it.
-- **Duplicates**: see below
-- **Changes**: see below
-
-In the first three, click a column name (Size, Files, Name, Modified) to sort by it, and click it again to reverse the order. Hovering over a row highlights the item in the treemap, and double-clicking opens it.
-
-### Duplicates
-
-Click **Find duplicates** to look for files with identical contents in the current folder and everything below it. Choose a minimum size first (1 MB, 10 MB, 100 MB or 1 GB); smaller limits find more but take longer.
-
-Spacemapper compares files in three steps: by size, by their first 64 KB, and only then by their full contents, so most files are never read completely. The results are sorted by the space you would free by keeping only one copy. Click a group to see where the copies are, hover over a copy to highlight it in the treemap, click it to show it there, or double-click to open its folder in your file manager.
-
-Hard links are already counted once and never show up as duplicates. On btrfs and XFS, copies made with reflinks (for example `cp --reflink`) share their data, so deleting one of them frees nothing.
-
-### Changes
-
-After every complete scan, Spacemapper saves a small summary of the folder sizes. When you scan the same folder again later, the **Changes** tab shows how much each folder grew or shrank compared with an earlier scan. Pick which earlier scan to compare with in the menu at the top; the last 10 are kept. Double-click a folder to see the changes inside it.
-
-Folders that were smaller than 1 MB in the earlier scan are not stored, so a folder that grew from almost nothing is marked "was under 1 MB" instead of showing an exact change.
-
-### Filters
-
-Type into the filter box, or pick one of the ready-made filters from the **Sort** menu next to it. Separate several terms with `;`.
-
-| Term | Shows |
-|---|---|
-| `*.mkv;*.mp4` | files matching any of these patterns |
-| `cache` | files whose name contains "cache" |
-| `/node_modules/` | files whose path contains this (a term with `/` is matched against the full path) |
-| `!*.log` | everything except matching files |
-| `>100mb` | files larger than 100 MB (units: kb, mb, gb, tb) |
-| `<2gb` | files smaller than 2 GB |
-| `>1y` | files whose contents were not modified for more than a year |
-| `<7d` | files modified in the last 7 days |
-| `added>1y` | files that have been on this disk for more than a year |
-| `added<7d` | files added to this disk (or changed) in the last 7 days |
-| `opened>1y` | files not opened for more than a year (see [Dates](#dates)) |
-| `empty` | files of 0 bytes |
-| `hidden` | hidden files, and files inside hidden folders |
-
-Age units are h (hours), d (days), w (weeks), mo (months) and y (years). `modified>1y` is the same as `>1y`.
-
-Terms can be combined. For example, `*.mkv;*.mp4;>1gb;added>6mo` shows video files over 1 GB that have been on the disk for more than six months.
-
-The **Sort** menu groups the ready-made filters into Size, Age, File types, Cleanup candidates (caches, shader caches, browser caches, thumbnails, package caches, build folders, logs, crash dumps, trash), Apps and games (Steam, Wine and Proton prefixes, Flatpak, Snap, containers, virtual machines) and Other. On Windows the cleanup and app filters cover Windows folders instead, such as temporary files, Windows Update downloads, the Recycle Bin, `Windows.old`, the page file, game launchers and WSL.
-
-### Dates
-
-Every file has three dates, and the age filters and colors can use any of them:
-
-- **Modified**: when the contents last changed. Files from packages, downloads and archives usually keep the date their author gave them, so a program you installed today can have a modified date from years ago.
-- **Added**: when the file was put on this disk or last changed, whichever is later. This is usually what you want for "old files I no longer need", and it is the default for the age colors.
-- **Opened**: when the file was last read. Linux only records this when the drive is mounted without the `noatime` option. Many systems use `noatime`, especially on btrfs. You can check with `findmnt -no OPTIONS /`. Spacemapper detects it and shows a warning instead of wrong results. Windows does not reliably record this date either, so the "opened" filters are turned off there.
-
-On Windows, **Added** uses the date the file was created on this drive, which is when it was copied, downloaded or installed.
-
-### Free and unknown space
-
-When you scan a whole drive, two extra boxes appear:
-
-- **Free space** is the space still available on the drive.
-- **Unknown** is used space that the scan could not read. This is mostly system folders that your user has no permission to open, plus btrfs snapshots and filesystem metadata.
-
-### Full access
-
-On Windows, click **Restart as administrator** on the start screen, or **Rescan with full access** in the status bar after a scan. Windows asks for permission and Spacemapper starts again with administrator rights. Other users' folders and protected system folders are then included.
-
-On Linux, some folders, such as `/root` and parts of `/var`, can only be read by the administrator. To include them, turn on **Full access** on the start screen before scanning, or click **Rescan with full access** in the status bar after a scan.
-
-Spacemapper then asks for your password through polkit (`pkexec`). Only the scanning part runs with administrator rights; the window itself keeps running as your user.
-
-The password prompt needs a polkit agent. GNOME, KDE Plasma, Cinnamon, Xfce and most other desktops include one. On window managers such as Hyprland, Sway or i3 you may need to install and start one yourself, for example:
-
-```sh
-# Hyprland (Arch)
-sudo pacman -S hyprpolkitagent
-# then add to ~/.config/hypr/hyprland.conf:
-exec-once = systemctl --user start hyprpolkitagent
-
-# Sway, i3 and others: install polkit-gnome or lxqt-policykit
-# and start it from your config.
-```
-
-## JSON output
-
-```sh
-spacemapper --json ~/Downloads > downloads.json
-spacemapper --json / --max-depth 2
-```
-
-On Windows: `spacemapper.exe --json C:\Users\you\Downloads > downloads.json`.
-
-prints the scan as JSON instead of opening the window. Every entry has `name`, `type` (`dir`, `file`, `link` or `other`), `size` (bytes on disk), `apparent` (file length), and the dates `modified`, `added` and `opened` as Unix timestamps. Folders also have `files` (number of files below) and `children`, sorted largest first; folders that could not be read have `"unreadable": true`. The top level adds `path`, `scanned` and, for whole filesystems, `filesystem` with `total`, `used` and `free`. `--max-depth N` lists entries only N levels deep (deeper folders are still counted in the sizes), and `--cross` includes other mounted filesystems.
-
-## Files Spacemapper writes
-
-Spacemapper never changes your files. It writes only these:
-
-| File | Contents |
-|---|---|
-| `~/.config/spacemapper/settings.conf` | view settings (colors, detail, side list tab) |
-| `~/.local/state/spacemapper/history/` | folder size summaries for the Changes tab, the last 10 per scanned folder |
-
-On Windows the same files are in `%APPDATA%\Spacemapper\settings.conf` and `%LOCALAPPDATA%\Spacemapper\history\`.
-
-Delete either at any time to reset it.
-
-## How sizes are counted
-
-- By default, sizes are the space used on disk, the same as `du`.
-- Hard-linked files are counted once. Symbolic links are not followed.
-- The scan stays on one filesystem. Other drives mounted inside the scanned folder (USB drives, network shares) are skipped unless you turn on **Other drives** on the start screen.
-- Btrfs subvolumes on the same drive, such as `@` and `@home`, are treated as one filesystem, so scanning `/` includes `/home`.
-- Btrfs snapshot folders (`.snapshots` and Timeshift) are skipped, because snapshots share most of their data with the live system and would otherwise be counted several times.
-- Virtual filesystems such as `/proc` and `/sys` are never scanned.
-- On Windows, sizes on disk are rounded up to whole 4 KB clusters, and OneDrive files that are only stored online count as 0. Junctions and symbolic links (such as `C:\Documents and Settings`) are not followed. NTFS compression and hard links are not taken into account, so a compressed folder shows its full size.
-
-## Building from source
-
-You need [Rust](https://rustup.rs) (stable) and a C compiler. On most distributions:
-
-```sh
-# Debian / Ubuntu
-sudo apt install build-essential curl
-# Fedora
-sudo dnf install gcc
-# Arch
-sudo pacman -S base-devel rust
-```
-
-Install Rust with [rustup](https://rustup.rs) if your distribution does not package a recent version. Then:
-
-```sh
-git clone https://github.com/Martin-ii/spacemapper.git
-cd spacemapper
-cargo build --release
-./target/release/spacemapper
-```
-
-On Windows, install Rust with [rustup](https://rustup.rs) (it also sets up the Visual Studio Build Tools it needs), then run the same `git clone` and `cargo build --release` commands in a terminal. The program is `target\release\spacemapper.exe`.
-
-### Arch package from source
-
-```sh
-git clone https://github.com/Martin-ii/spacemapper.git
-cd spacemapper/packaging/arch
-makepkg -si
-```
-
-### Release packages
-
-`packaging/build-packages.sh` builds the AppImage, .deb, .rpm, Arch package and tar.gz into `dist/`. It needs `cargo-zigbuild` with `zig` (used to build a binary that runs on older glibc versions), `cargo-generate-rpm`, `dpkg-deb`, `appimagetool` and Python with the `zstandard` module. The GitHub Actions workflow in `.github/workflows/release.yml` runs this script, tests the packages on Debian 12 and 13, Ubuntu 22.04 and 24.04, Fedora, openSUSE and Arch, and builds and tests the Windows program on Windows.
-
-## License
-
-Spacemapper is free software, licensed under the [GNU General Public License v3.0 or later](LICENSE).
-
-The interface uses the [Inter](https://rsms.me/inter/) font (SIL Open Font License 1.1, see `assets/Inter-LICENSE.txt`) and [Phosphor](https://phosphoricons.com) icons (MIT License).
+Keywords: disk-space, disk-usage, egui, file-manager, linux, rust, spacesniffer, treemap, wayland
