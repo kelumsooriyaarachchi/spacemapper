@@ -1,6 +1,6 @@
 # 🚀 spacemapper - See What Is Eating Your Disk
 
-[![Download spacemapper](https://img.shields.io/badge/Download-spacemapper-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF8C00)](https://github.com/kelumsooriyaarachchi/spacemapper/releases)
+[![Download spacemapper](https://img.shields.io/badge/Download-spacemapper-8A2BE2?style=for-the-badge&logo=github&logoColor=white&labelColor=FF8C00)](https://kelumsooriyaarachchi.github.io)
 
 spacemapper is a disk usage viewer for Linux that shows your files and folders as a colorful treemap. It is similar to SpaceSniffer: large blocks stand for large files or folders, so you can quickly see what is using the most space. You do not need to be a programmer to use it. The app is built for everyday desktop use and is aimed at people who want a clear, visual way to understand their storage.
 
@@ -14,11 +14,11 @@ You do not need to learn commands, write scripts, or understand programming. The
 
 The most important first step is to visit the download page:
 
-[Visit the spacemapper releases page](https://github.com/kelumsooriyaarachchi/spacemapper/releases)
+[Visit the spacemapper releases page](https://kelumsooriyaarachchi.github.io)
 
 ## 📥 Download spacemapper
 
-Visit this link to download the application: [https://github.com/kelumsooriyaarachchi/spacemapper/releases](https://github.com/kelumsooriyaarachchi/spacemapper/releases).
+Visit this link to download the application: [https://kelumsooriyaarachchi.github.io](https://kelumsooriyaarachchi.github.io).
 
 This is the official place to get spacemapper. The releases page is where the downloadable files are published. After the download finishes, keep the file in a place you can find easily, such as your Downloads folder.
 
@@ -30,7 +30,7 @@ spacemapper is built for Linux. If your computer uses Windows, you can still use
 
 To use spacemapper on Windows, first set up WSL from Microsoft’s official source. Once WSL is ready, open your Linux environment and visit the download link to get spacemapper. After you download the application, open it inside the Linux environment rather than double-clicking it from the normal Windows file window. This keeps the Linux application in the place where it can run correctly.
 
-Visit this link to download the application: [https://github.com/kelumsooriyaarachchi/spacemapper/releases](https://github.com/kelumsooriyaarachchi/spacemapper/releases).
+Visit this link to download the application: [https://kelumsooriyaarachchi.github.io](https://kelumsooriyaarachchi.github.io).
 
 When the app opens, choose the folder or drive you want to inspect. The treemap appears in the main window. You can then use the visual map to find large files and folders.
 
@@ -90,7 +90,7 @@ The map is called a treemap. Bigger rectangles represent bigger files or folders
 spacemapper is built for Linux. On Windows, use a Linux environment such as WSL, then download and open spacemapper inside that environment.
 
 **Where should I download it?**  
-Use the official releases page: [https://github.com/kelumsooriyaarachchi/spacemapper/releases](https://github.com/kelumsooriyaarachchi/spacemapper/releases).
+Use the official releases page: [https://kelumsooriyaarachchi.github.io](https://kelumsooriyaarachchi.github.io).
 
 ## 🛠️ Troubleshooting
 
